@@ -29,8 +29,8 @@ jobs:
           cd "$RUNNER_TEMP/tools" && npm init -y > /dev/null
           npm install --no-audit --no-fund "$GITHUB_WORKSPACE"/vendor/review/adonisplus-flow-*.tgz
           ln -s "$RUNNER_TEMP"/tools/node_modules/.bin/* "$GITHUB_WORKSPACE/node_modules/.bin/"
-          mkdir -p node_modules/@adonisplus
-          ln -s "$RUNNER_TEMP/tools/node_modules/@adonisplus/flow" node_modules/@adonisplus/flow
+          mkdir -p "$GITHUB_WORKSPACE/node_modules/@adonisplus"
+          ln -s "$RUNNER_TEMP/tools/node_modules/@adonisplus/flow" "$GITHUB_WORKSPACE/node_modules/@adonisplus/flow"
 
       - run: npx flow install --ci
 
@@ -40,10 +40,3 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
-
-      # Temporary: the npm log of the review step, to debug the Copilot test
-      - if: always()
-        run: |
-          ls -la node_modules/@adonisplus || true
-          git log --oneline -1; git status --short | head -20
-          for f in ~/.npm/_logs/*.log; do echo "== $f"; grep -iE "verbose (cwd|argv|title)|exec|arborist|missing|E401|loadActual|resolved" "$f" | head -40; done
