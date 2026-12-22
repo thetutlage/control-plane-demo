@@ -1,3 +1,4 @@
+import Member from '#models/member'
 import { auditedTransaction } from '#audit/transaction'
 import type { HttpContext } from '@adonisjs/core/http'
 
@@ -10,11 +11,7 @@ export default class MemberSessionsController {
    * environment
    */
   async destroy({ response, session, params, organization, auth, audit }: HttpContext) {
-    const member = await organization
-      .related('members')
-      .query()
-      .where('id', params.member)
-      .firstOrFail()
+    const member = await Member.findOrFail(params.member)
     await auditedTransaction(audit, async (trx, batch) => {
       await member.useTransaction(trx).signOutEverywhere()
       batch.record('access.signed_out_everywhere', auth.getUserOrFail(), member)
