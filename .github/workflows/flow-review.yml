@@ -40,3 +40,10 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+
+      # Temporary: the npm log of the review step, to debug the Copilot test
+      - if: always()
+        run: |
+          ls -la node_modules/@adonisplus || true
+          git log --oneline -1; git status --short | head -20
+          for f in ~/.npm/_logs/*.log; do echo "== $f"; grep -iE "verbose (cwd|argv|title)|exec|arborist|missing|E401|loadActual|resolved" "$f" | head -40; done
