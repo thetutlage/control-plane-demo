@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   review:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -29,11 +29,14 @@ jobs:
           cd "$RUNNER_TEMP/tools" && npm init -y > /dev/null
           npm install --no-audit --no-fund "$GITHUB_WORKSPACE"/vendor/review/adonisplus-flow-*.tgz
           ln -s "$RUNNER_TEMP"/tools/node_modules/.bin/* "$GITHUB_WORKSPACE/node_modules/.bin/"
+          mkdir -p node_modules/@adonisplus
+          ln -s "$RUNNER_TEMP/tools/node_modules/@adonisplus/flow" node_modules/@adonisplus/flow
 
       - run: npx flow install --ci
 
-      - uses: adonisjs-plus/flow-review-action@v0
+      - uses: adonisjs-plus/flow-review-action@v0.8.0
         with:
           payload: ${{ inputs.payload }}
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
