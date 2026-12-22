@@ -22,15 +22,16 @@ jobs:
           node-version: 24
 
       # This demo installs only Flow, from the vendored tarball, instead of
-      # npm ci: its other packages need a token for the Plus registry
+      # npm ci: its other packages need a token for the Plus registry. Flow is
+      # copied into the checkout, as an install puts it, since the sandbox of
+      # the review reads only the checkout
       - name: Install Flow
         run: |
-          mkdir -p "$RUNNER_TEMP/tools" node_modules/.bin
+          mkdir -p "$RUNNER_TEMP/tools"
           cd "$RUNNER_TEMP/tools" && npm init -y > /dev/null
           npm install --no-audit --no-fund "$GITHUB_WORKSPACE"/vendor/review/adonisplus-flow-*.tgz
-          ln -s "$RUNNER_TEMP"/tools/node_modules/.bin/* "$GITHUB_WORKSPACE/node_modules/.bin/"
-          mkdir -p "$GITHUB_WORKSPACE/node_modules/@adonisplus"
-          ln -s "$RUNNER_TEMP/tools/node_modules/@adonisplus/flow" "$GITHUB_WORKSPACE/node_modules/@adonisplus/flow"
+          mkdir -p "$GITHUB_WORKSPACE/node_modules"
+          cp -R "$RUNNER_TEMP/tools/node_modules/." "$GITHUB_WORKSPACE/node_modules/"
 
       - run: npx flow install --ci
 
