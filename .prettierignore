@@ -4,3 +4,7 @@ build
 .flow/docs/
 .claude/skills/flow-*
 database/schema.ts
+.flow/lenses/
+.claude/agents/flow-*
+.agents/skills/flow-*
+.github/agents/flow-*

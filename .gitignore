@@ -25,3 +25,8 @@ yarn-error.log
 # Platform specific
 .DS_Store
 .flow/docs/
+.flow/lenses/
+.claude/skills/flow-*
+.claude/agents/flow-*
+.agents/skills/flow-*
+.github/agents/flow-*

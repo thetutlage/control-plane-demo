@@ -1,6 +1,7 @@
 {
   "agents": [
-    "claude"
+    "claude",
+    "copilot"
   ],
   "stack": "react",
   "packages": [
@@ -14,5 +15,5 @@
     "@adonisplus/persona",
     "@vinejs/vine"
   ],
-  "installRoot": "."
+  "exclude": []
 }
